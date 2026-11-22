@@ -1,6 +1,6 @@
 import {initDirectory} from './directory.js';
 import {initHealthcare} from './healthcare.js';
-import {REGIONS} from './regions-data.js';
+import {REGIONS, parseRegionHash} from './regions-data.js';
 import {initWeather} from './weather.js';
 import {initRegional} from './regional.js';
 import * as THREE from 'three';
@@ -212,6 +212,12 @@ const treeBytes = (ch) => 6 * ch.n;
 const localChunk = (ch) => ({ ...ch, o: 0 });
 
 async function load() {
+  const sharedRegion = parseRegionHash(location.hash);
+  const sharedLocalView = sharedRegion ? null : parseHash();
+  const initialRegion = sharedRegion ?? (sharedLocalView ? null : {region: 'kerala'});
+  const loadingView = initialRegion ? REGIONS[initialRegion.region] : {name: 'Kollam', ml: 'കൊല്ലം'};
+  $('#loader h1').textContent = loadingView.name;
+  $('#loader .mlh').textContent = loadingView.ml;
   applyQuality($('#quality').value);
   updatePreloadProfile();
   prog(0.03, 'Reading the map');
@@ -238,9 +244,11 @@ async function load() {
   wardLines = buildWards(wards, T); scene.add(wardLines);
   setupLabels(); setupUI();
   initDirectory({T,scene,controls,flyTo,onOpen: () => { nearbyCare?.close(); regional?.close(); }}).catch(console.error);
-  const start = parseHash() || VIEWS.home;
+  const start = sharedLocalView ?? VIEWS.home;
   const [sx, sz] = T.ll(...start.ll);
-  applyCam({ x: sx, z: sz, d: start.d * 2.6, h: start.h - 35, t: 40 }); setTime(start.time ?? 17.6);
+  const initialCamera = initialRegion ? start : {d: start.d * 2.6, h: start.h - 35, t: 40};
+  applyCam({x: sx, z: sz, d: initialCamera.d, h: initialCamera.h, t: initialCamera.t});
+  setTime(start.time ?? 17.6);
   renderer.compile(scene, camera);
 
   // buildings, trees and landmark models stream in around the view instead of all loading up front
@@ -258,9 +266,7 @@ async function load() {
   lm.loadNear(sx, sz, Qs.model, preload.models);
   prog(1, 'Ready'); await tick();
   $('#count').textContent = fmtIN(man.buildings);
-  document.body.classList.add('ready');
-  flyTo(start, 4.5); setTimeout(() => $('#hint').classList.add('gone'), 9000);
-  renderer.setAnimationLoop(frame);
+  setTimeout(() => $('#hint').classList.add('gone'), 9000);
   window.__k = { scene, camera, renderer, flyTo, setTime, env, T, controls };
   regional = initRegional({getTime: () => env.time, setTime, buildingCount: fmtIN(man.buildings),
     onActivate: () => { endTour(); closePanels(); keys.clear(); fly = null; timeTween = null; controls.enabled = false; renderer.setAnimationLoop(null); const directory = $('#directoryPanel'); if (directory) directory.style.display = 'none'; },
@@ -268,9 +274,14 @@ async function load() {
   });
   regional.setLabels(showLabels); regional.setBoundaries(showWards); regional.setLanguage(useMl);
   window.__k.regional = regional;
+  document.body.classList.add('ready');
+  if (initialRegion) regional.open(initialRegion.region, initialRegion);
+  else {
+    flyTo(start, 4.5);
+    renderer.setAnimationLoop(frame);
+  }
   initWeather({getLocation: activeLocation});
   nearbyCare = initHealthcare({getLocation: activeLocation, showOnMap: showCareLocation});
-  if (regional.initial) regional.open(regional.initial.region, regional.initial);
 }
 
 function activeLocation() {

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 minimaccars
 // SPDX-License-Identifier: MIT
-import {REGIONS, CITIES, overviewCamera, createRegionalStyle, districtAt, parseRegionHash, regionHash} from './regions-data.js';
+import {REGIONS, CITIES, overviewCamera, createRegionalStyle, districtAt, regionHash} from './regions-data.js';
 
 let libraryPromise;
 function loadLibrary() {
@@ -22,10 +22,10 @@ export function initRegional(api) {
   container.setAttribute('aria-label', 'Interactive 3D regional map'); document.body.prepend(container);
   const panel = document.createElement('section'); panel.id = 'regionControls'; panel.className = 'panel'; panel.setAttribute('aria-label', 'Map coverage');
   panel.innerHTML = `<p class="region-caption">Explore farther</p><nav class="region-switch" aria-label="Map region">
-    <button data-region-choice="kollam" aria-pressed="true">Kollam</button><button data-region-choice="kerala" aria-pressed="false">Kerala</button><button data-region-choice="south" aria-pressed="false">South India</button>
-    <button data-region-choice="north" aria-pressed="false">North India</button><button data-region-choice="west" aria-pressed="false">West India</button><button data-region-choice="east" aria-pressed="false">East India</button></nav>
+    <button data-region-choice="kerala" aria-pressed="false">Kerala</button><button data-region-choice="south" aria-pressed="false">South India</button><button data-region-choice="north" aria-pressed="false">North India</button>
+    <button data-region-choice="west" aria-pressed="false">West India</button><button data-region-choice="east" aria-pressed="false">East India</button></nav>
     <select id="regionDestination" aria-label="Jump to district or city" hidden></select>
-    <p id="regionNote" role="status">Detailed Kollam model · expand the map above.</p>`;
+    <p id="regionNote" role="status">Detailed Kollam model · select Kerala for the state view.</p>`;
   document.body.append(panel);
   const loading = document.createElement('div'); loading.id = 'regionLoading'; loading.hidden = true; loading.setAttribute('role', 'status');
   loading.innerHTML = '<p>Opening the wider map</p><small>Loading terrain, imagery and place names…</small><button id="regionRetry" hidden>Retry regional map</button>';
@@ -56,6 +56,7 @@ export function initRegional(api) {
       for (const city of CITIES.filter(city => city.region === area)) group.append(new Option(city.name, 'city:' + city.id));
       select.append(group);
     }
+    if (region === 'kerala') select.append(new Option('Kollam · detailed 3D model', 'detail:kollam'));
   }
   function updateHash() {
     if (!active || !map) return;
@@ -190,25 +191,26 @@ export function initRegional(api) {
       updateHud(); updateHash();
     } catch {
       if (request !== version || !active) return;
-      loading.querySelector('p').textContent = 'Regional map unavailable'; loading.querySelector('small').textContent = 'Check your connection, retry, or choose Kollam to return to the detailed model.';
-      $('#regionRetry').hidden = false; note('Regional map unavailable. Retry or choose Kollam.', true);
+      loading.querySelector('p').textContent = 'Regional map unavailable'; loading.querySelector('small').textContent = 'Check your connection and try again.';
+      $('#regionRetry').hidden = false; note('Regional map unavailable. Try again or choose another region.', true);
     }
   }
   function close() {
     version++; if (!active) return;
     active = false; map?.stop(); carePin?.remove(); carePin = null;
     container.hidden = true; loading.hidden = true; credits.hidden = true; delete document.body.dataset.region;
-    for (const button of panel.querySelectorAll('[data-region-choice]')) button.setAttribute('aria-pressed', String(button.dataset.regionChoice === 'kollam'));
+    for (const button of panel.querySelectorAll('[data-region-choice]')) button.setAttribute('aria-pressed', 'false');
     $('#regionDestination').hidden = true;
     $('#title h1').textContent = 'Kollam'; $('#title .ml').textContent = 'കൊല്ലം';
     $('#title .sub').innerHTML = '<b id="count"></b> buildings, placed from the map'; $('#count').textContent = api.buildingCount;
     $('#bTour b').textContent = 'District tour'; $('#bFood b').textContent = 'Backwater trail';
-    note('Detailed Kollam model · expand the map above.'); api.onDeactivate();
+    note('Detailed Kollam model · select Kerala for the state view.'); api.onDeactivate();
   }
-  for (const button of panel.querySelectorAll('[data-region-choice]')) button.onclick = () => button.dataset.regionChoice === 'kollam' ? close() : open(button.dataset.regionChoice);
+  for (const button of panel.querySelectorAll('[data-region-choice]')) button.onclick = () => open(button.dataset.regionChoice);
   $('#regionDestination').onchange = event => {
     const value = event.target.value;
-    if (value.startsWith('district:')) jumpDistrict(value.slice(9));
+    if (value === 'detail:kollam') close();
+    else if (value.startsWith('district:')) jumpDistrict(value.slice(9));
     else { const city = CITIES.find(city => 'city:' + city.id === value); if (city) { flyTo({ll: city.ll, zoom: city.zoom || 14.8}); note(city.name + ' · building coverage and heights vary with the source data.'); } }
   };
   $('#regionRetry').onclick = () => open(region);
@@ -233,7 +235,6 @@ export function initRegional(api) {
       if (!active || !map) return reject(new Error('Regional map is not open'));
       map.once('render', () => { try { resolve(map.getCanvas().toDataURL('image/jpeg', .95)); } catch (error) { reject(error); } }); map.triggerRepaint();
     }),
-    brand: () => ({name: REGIONS[region].name, ml: REGIONS[region].ml, stamp: REGIONS[region].name.toUpperCase(), slug: region}),
-    initial: parseRegionHash(location.hash)
+    brand: () => ({name: REGIONS[region].name, ml: REGIONS[region].ml, stamp: REGIONS[region].name.toUpperCase(), slug: region})
   };
 }

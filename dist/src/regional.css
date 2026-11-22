@@ -7,8 +7,9 @@
 body[data-region] #scene, body[data-region] #labels { visibility: hidden; }
 #regionControls { left: 22px; top: 322px; width: 282px; padding: 12px; z-index: 6; }
 .region-caption { color: var(--brass); font-size: 11px; margin: 0 2px 8px; }
-.region-switch { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; background: rgba(0,0,0,.16); border-radius: 14px; padding: 3px; }
-.region-switch button { flex: 1; border-radius: 99px; padding: 7px 6px; font-size: 12px; white-space: nowrap; color: var(--mut); }
+.region-switch { display: grid; grid-template-columns: repeat(6,1fr); gap: 3px; background: rgba(0,0,0,.16); border-radius: 14px; padding: 3px; }
+.region-switch button { grid-column: span 2; border-radius: 99px; padding: 7px 6px; font-size: 12px; white-space: nowrap; color: var(--mut); }
+.region-switch button:nth-child(n+4) { grid-column: span 3; }
 .region-switch button[aria-pressed=true] { background: var(--tx); color: #10262a; font-weight: 500; }
 #regionDestination { width: 100%; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: #163033; color: var(--tx); padding: 8px; font-size: 12px; }
 #regionDestination[hidden] { display: none; }

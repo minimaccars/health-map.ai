@@ -79,7 +79,7 @@ export const CITIES = [
 export function parseRegionHash(hash) {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
   const region = params.get('region');
-  if (!REGIONS[region]) return null;
+  if (!Object.hasOwn(REGIONS, region)) return null;
   const values = (params.get('view') || '').split(',').map(Number);
   if (values.length !== 6 || !values.every(Number.isFinite)) return {region};
   const [lat, lon, zoom, bearing, pitch, hour] = values;
