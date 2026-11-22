@@ -17,6 +17,7 @@ import { initPostcard } from './postcard.js';
 
 let regional = null;
 let nearbyCare = null;
+let directory = null;
 let careLabel = null;
 
 const $ = (s) => document.querySelector(s);
@@ -243,7 +244,8 @@ async function load() {
   lamps = buildLamps(roads, T); scene.add(lamps);
   wardLines = buildWards(wards, T); scene.add(wardLines);
   setupLabels(); setupUI();
-  initDirectory({T,scene,controls,flyTo,onOpen: () => { nearbyCare?.close(); regional?.close(); }}).catch(console.error);
+  initDirectory({T,scene,flyTo,onBack: () => nearbyCare?.openDirectory()})
+    .then(result => { directory = result; }).catch(console.error);
   const start = sharedLocalView ?? VIEWS.home;
   const [sx, sz] = T.ll(...start.ll);
   const initialCamera = initialRegion ? start : {d: start.d * 2.6, h: start.h - 35, t: 40};
@@ -269,7 +271,7 @@ async function load() {
   setTimeout(() => $('#hint').classList.add('gone'), 9000);
   window.__k = { scene, camera, renderer, flyTo, setTime, env, T, controls };
   regional = initRegional({getTime: () => env.time, setTime, buildingCount: fmtIN(man.buildings),
-    onActivate: () => { endTour(); closePanels(); keys.clear(); fly = null; timeTween = null; controls.enabled = false; renderer.setAnimationLoop(null); const directory = $('#directoryPanel'); if (directory) directory.style.display = 'none'; },
+    onActivate: () => { endTour(); closePanels(); keys.clear(); fly = null; timeTween = null; controls.enabled = false; renderer.setAnimationLoop(null); directory?.close(); },
     onDeactivate: () => { controls.enabled = true; keys.clear(); clock.getDelta(); setupChips(); updateHud(readCam()); renderer.setAnimationLoop(frame); writeHash(); }
   });
   regional.setLabels(showLabels); regional.setBoundaries(showWards); regional.setLanguage(useMl);
@@ -281,7 +283,17 @@ async function load() {
     renderer.setAnimationLoop(frame);
   }
   initWeather({getLocation: activeLocation});
-  nearbyCare = initHealthcare({getLocation: activeLocation, showOnMap: showCareLocation});
+  nearbyCare = initHealthcare({
+    getLocation: activeLocation,
+    showOnMap: showCareLocation,
+    closeWards: () => directory?.close(),
+    openWards: () => {
+      if (!directory) return false;
+      regional.close();
+      directory.open();
+      return true;
+    }
+  });
 }
 
 function activeLocation() {
