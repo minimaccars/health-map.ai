@@ -178,7 +178,6 @@ export function initRegional(api) {
     $('#regionDestination').hidden = false;
     $('#title h1').textContent = REGIONS[choice].name; $('#title .ml').textContent = REGIONS[choice].ml;
     $('#title .sub').textContent = 'Terrain, roads & mapped buildings';
-    $('#bTour b').textContent = 'Kollam tour'; $('#bFood b').textContent = 'Kollam backwaters';
     $('#hint').classList.add('gone'); document.body.classList.remove('streaming');
     note('Opening ' + REGIONS[choice].name + '…');
     try {
@@ -203,7 +202,6 @@ export function initRegional(api) {
     $('#regionDestination').hidden = true;
     $('#title h1').textContent = 'Kollam'; $('#title .ml').textContent = 'കൊല്ലം';
     $('#title .sub').innerHTML = '<b id="count"></b> buildings, placed from the map'; $('#count').textContent = api.buildingCount;
-    $('#bTour b').textContent = 'District tour'; $('#bFood b').textContent = 'Backwater trail';
     note('Detailed Kollam model · select Kerala for the state view.'); api.onDeactivate();
   }
   for (const button of panel.querySelectorAll('[data-region-choice]')) button.onclick = () => open(button.dataset.regionChoice);
