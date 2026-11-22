@@ -1,14 +1,14 @@
 # health map.ai
 
-**Deployed as [health map.ai](https://healthmap-ai-eight.vercel.app)** — a 3D health and geography map of Kollam, Kerala and India.
+**[Open Health Map.ai on GitHub Pages](https://minimaccars.github.io/health-map.ai/)** — a 3D health and geography map of Kollam, Kerala and India.
 
 An adaptation of jasimcm/kozhikode-3d, preserving its original CSS, typography, 42-degree camera lens, default perspective, materials, lighting, controls and postcards. Geography is newly generated for Kollam, not relocated Kozhikode assets.
 
 **Licensing.** The original healthcare, weather and regional modules, local server, and selected build and test tools use the [MIT License](LICENSE). The license lists the covered files, and each carries an SPDX notice. Reuse of the inherited Kozhikode code requires permission from its copyright holder. See [Third-party notices](THIRD_PARTY_NOTICES.md) for dependency and map data terms.
 
-## Contributors and credits
+## Contributors
 
-- [jasimcm](https://github.com/jasimcm) created [Kozhikode 3D](https://github.com/jasimcm/kozhikode-3d), the source of the original 3D renderer and map theme.
+- **[Jasim C M (@jasimcm)](https://github.com/jasimcm)** — creator of [Kozhikode 3D](https://github.com/jasimcm/kozhikode-3d) and author of the original 3D renderer and map theme used by Health Map.ai.
 
 ## Regional views across India
 
@@ -32,12 +32,11 @@ Install Node.js, then run `node server.mjs` from this folder. Open http://127.0.
 
 ## Deployments
 
-This is the separate [health map.ai GitHub repository](https://github.com/minimaccars/health-map.ai). The existing deployments below use the original Kollam repository.
-
-The original repository supplies the existing hosted versions.
+GitHub Actions publishes this repository’s `dist/` folder to GitHub Pages after pushes to `main`. The Vercel and Firebase versions listed below are deployed from the original Kollam repository.
 
 | Target | Account | URL |
 | --- | --- | --- |
+| GitHub Pages | `minimaccars` | https://minimaccars.github.io/health-map.ai/ |
 | Original GitHub repository | `minimaccars` | https://github.com/minimaccars/kollam-district-3d |
 | Vercel (primary) | `minimaccars@gmail.com` | https://healthmap-ai-eight.vercel.app |
 | Vercel (legacy) | `anwarsadique615@gmail.com` | https://healthmap-ai-ten.vercel.app |
