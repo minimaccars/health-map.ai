@@ -1,0 +1,39 @@
+#tools #careOpen { white-space: nowrap; color: var(--foam); }
+#nearbyCare {
+  top: 68px;
+  right: 18px;
+  width: min(408px, calc(100vw - 36px));
+  max-height: calc(100dvh - 88px);
+  padding: 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--ink2);
+  z-index: 11;
+}
+#nearbyCare[hidden], #careMore[hidden] { display: none; }
+#nearbyCare :is(button, select, a):focus-visible { outline: 2px solid var(--foam); outline-offset: 2px; }
+.care-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.care-header h2 { font: 500 24px/1.15 var(--serif); }
+.care-header button, .care-actions button { border-radius: 12px; background: rgba(255,255,255,.08); padding: 8px 10px; }
+.care-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0; }
+.care-actions button { text-align: left; color: var(--foam); line-height: 1.35; }
+.care-filters { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; }
+#nearbyCare label { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--mut); }
+#nearbyCare .care-language { flex-direction: row; align-items: center; gap: 10px; }
+#nearbyCare select { background: #163033; border: 1px solid var(--line); padding: 7px 9px; border-radius: 8px; color: var(--tx); width: 100%; }
+#nearbyCare .care-language select { width: auto; }
+#careAnchor { color: var(--brass); margin-top: 12px; }
+#careStatus { color: var(--mut); }
+.care-note { color: var(--mut); font-size: 12px; margin: 8px 0; }
+#careResults { list-style: none; padding: 0; }
+#careResults li { padding: 11px 0; border-top: 1px solid var(--line); }
+#careResults p { color: var(--mut); }
+.care-result-name { color: var(--brass); text-align: left; font-size: 14px; padding: 0; }
+#nearbyCare a { color: var(--foam); }
+#careResults a { display: inline-block; font-size: 12px; margin: 5px 12px 0 0; }
+.care-pin { width: 18px; height: 18px; border: 3px solid #17373a; border-radius: 50%; background: #9fdccf; box-shadow: 0 0 0 2px #f4efe6; }
+.lb.care-pin-label { color: var(--foam); }
+@media (max-width:820px) {
+  #nearbyCare { top: 62px; right: 10px; width: min(408px, calc(100vw - 20px)); max-height: calc(100dvh - 78px); }
+  #tools #careOpen { padding-inline: 8px; }
+}

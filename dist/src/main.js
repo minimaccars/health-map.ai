@@ -1,4 +1,6 @@
 import {initDirectory} from './directory.js';
+import {initHealthcare} from './healthcare.js';
+import {REGIONS} from './regions-data.js';
 import {initWeather} from './weather.js';
 import {initRegional} from './regional.js';
 import * as THREE from 'three';
@@ -14,6 +16,8 @@ import { LANDMARKS, VIEWS, TOURS } from './places.js';
 import { initPostcard } from './postcard.js';
 
 let regional = null;
+let nearbyCare = null;
+let careLabel = null;
 
 const $ = (s) => document.querySelector(s);
 const D2R = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
@@ -233,7 +237,7 @@ async function load() {
   lamps = buildLamps(roads, T); scene.add(lamps);
   wardLines = buildWards(wards, T); scene.add(wardLines);
   setupLabels(); setupUI();
-  initDirectory({T,scene,controls,flyTo,onOpen: () => regional?.close()}).catch(console.error);
+  initDirectory({T,scene,controls,flyTo,onOpen: () => { nearbyCare?.close(); regional?.close(); }}).catch(console.error);
   const start = parseHash() || VIEWS.home;
   const [sx, sz] = T.ll(...start.ll);
   applyCam({ x: sx, z: sz, d: start.d * 2.6, h: start.h - 35, t: 40 }); setTime(start.time ?? 17.6);
@@ -264,8 +268,38 @@ async function load() {
   });
   regional.setLabels(showLabels); regional.setBoundaries(showWards); regional.setLanguage(useMl);
   window.__k.regional = regional;
-  initWeather({getLocation: () => { if (regional?.active) return regional.getLocation(); const [lon, lat] = T.toLL(controls.target.x, controls.target.z); return {lat, lon, name: place.name}; }});
+  initWeather({getLocation: activeLocation});
+  nearbyCare = initHealthcare({getLocation: activeLocation, showOnMap: showCareLocation});
   if (regional.initial) regional.open(regional.initial.region, regional.initial);
+}
+
+function activeLocation() {
+  if (regional?.active) return regional.getLocation();
+  const [lon, lat] = T.toLL(controls.target.x, controls.target.z);
+  return {lat, lon, name: place.name};
+}
+
+async function showCareLocation(ll, name) {
+  const [x, z] = T.ll(...ll);
+  const inKollam = Math.abs(x) <= T.BX * .8 && Math.abs(z) <= T.BY * .97;
+  if (regional.active || !inKollam) {
+    if (!regional.active) {
+      const region = Object.keys(REGIONS).find(key => {
+        const [[west, south], [east, north]] = REGIONS[key].bounds;
+        return ll[0] >= west && ll[0] <= east && ll[1] >= south && ll[1] <= north;
+      }) || 'south';
+      await regional.open(region, {camera:{center:ll,zoom:15.1,bearing:62,pitch:68},hour:env.time});
+    }
+    regional.showCarePin(ll, name);
+    return;
+  }
+  if (careLabel) {
+    careLabel.el.remove();
+    labels.splice(labels.indexOf(careLabel), 1);
+  }
+  careLabel = addLabel({n:name,x,z,cls:'lm care-pin-label',dot:true,maxD:8000,lift:45});
+  careLabel.el.lastChild.textContent = name;
+  flyTo({ll,d:1300,h:62,t:68});
 }
 
 function setupLabels() {

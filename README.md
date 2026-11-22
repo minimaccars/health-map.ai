@@ -1,4 +1,4 @@
-# Kollam District 3D
+# health map.ai
 
 **Deployed as [health map.ai](https://healthmap-ai-eight.vercel.app)** — a 3D health and geography map of Kollam, Kerala and India.
 
@@ -28,20 +28,20 @@ Install Node.js, then run `node server.mjs` from this folder. Open http://127.0.
 
 ## Deployments
 
-The same static `dist/` build is published to three places.
+This is the separate [health map.ai GitHub repository](https://github.com/minimaccars/health-map.ai). The existing deployments below use the original Kollam repository.
+
+The original repository supplies the existing hosted versions.
 
 | Target | Account | URL |
 | --- | --- | --- |
-| GitHub | `minimaccars` | https://github.com/minimaccars/kollam-district-3d |
+| Original GitHub repository | `minimaccars` | https://github.com/minimaccars/kollam-district-3d |
 | Vercel (primary) | `minimaccars@gmail.com` | https://healthmap-ai-eight.vercel.app |
 | Vercel (legacy) | `anwarsadique615@gmail.com` | https://healthmap-ai-ten.vercel.app |
 | Firebase Hosting | `demo1-f3e4c` | https://demo1-f3e4c.web.app |
 
-Push to `main`; the Vercel `healthmap-ai` project is connected to this GitHub repository and redeploys automatically. Firebase Hosting is deployed manually.
+The Vercel `healthmap-ai` project redeploys from the original repository's `main` branch. Firebase Hosting is deployed manually.
 
 ```sh
-git push origin main
-
 # Vercel deploys automatically from GitHub. To publish manually:
 vercel deploy --prod --project healthmap-ai
 
@@ -52,6 +52,8 @@ firebase deploy --only hosting
 `firebase.json` serves `dist/` with `cleanUrls` and cache headers for `/data` and `/vendor`. The Vercel project uses `vercel.json` with `framework: null` and `outputDirectory: dist`. The legacy Vercel project is intentionally kept as a separate deployment and is not deleted.
 
 ## Coverage and limitations
+
+**Nearby care** searches named hospitals, clinics and dispensaries around the map centre or, with browser permission, your device location. Choose a 5, 15 or 25 km radius. It uses OpenStreetMap via [Overpass](https://ovp.dresel.systems/) and the bundled Kollam directory. The external query uses a rounded area; distances from the selected point are calculated in the browser. Results depend on mapped facilities and available names. Distances are straight-line. The panel supports English, Malayalam and Hindi, with translated facility names where the source provides them.
 
 Building centroids are clipped to the Open Data Kerala / OSM Kollam district polygon. Geographic context covers longitude 76.40–77.30 and latitude 8.70–9.22. The backdrop extends farther. Zoom in for detailed buildings; distant chunk retention is bounded for memory. Footprint omissions and estimated heights remain; the About panel reports mapped-height provenance.
 

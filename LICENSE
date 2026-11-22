@@ -13,6 +13,9 @@ The MIT License below applies only to these original additions:
 - dist/src/regions-data.js
 - pipeline/package_regions.py
 - test/regions.test.mjs
+- dist/src/healthcare-data.js
+- dist/src/healthcare.js
+- dist/src/healthcare.css
 
 It does not license or relicense the original jasimcm/kozhikode-3d code,
 modifications to that code, bundled dependencies, geographic datasets,

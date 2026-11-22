@@ -36,6 +36,7 @@ export function initRegional(api) {
   document.body.append(credits);
   let map = null, mapPromise = null, districts = null, active = false, region = 'kerala', version = 0;
   let cameraIntent = null;
+  let carePin = null;
   let language = false, labels = true, boundaries = false, hour = api.getTime();
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const districtPromise = fetch('data/kerala-districts.geojson').then(response => {
@@ -195,7 +196,8 @@ export function initRegional(api) {
   }
   function close() {
     version++; if (!active) return;
-    active = false; map?.stop(); container.hidden = true; loading.hidden = true; credits.hidden = true; delete document.body.dataset.region;
+    active = false; map?.stop(); carePin?.remove(); carePin = null;
+    container.hidden = true; loading.hidden = true; credits.hidden = true; delete document.body.dataset.region;
     for (const button of panel.querySelectorAll('[data-region-choice]')) button.setAttribute('aria-pressed', String(button.dataset.regionChoice === 'kollam'));
     $('#regionDestination').hidden = true;
     $('#title h1').textContent = 'Kollam'; $('#title .ml').textContent = 'കൊല്ലം';
@@ -217,6 +219,14 @@ export function initRegional(api) {
     map.stop(); map.resize(); map.jumpTo({...target,padding:{top:0,bottom:0,left:0,right:0}});
   });
   return {get active() {return active;}, get map() {return map;}, get region() {return region;}, open, close, flyTo, getLocation, setLabels, setBoundaries, setLanguage, setTime, updateHash,
+    showCarePin: (ll, name) => {
+      if (!active || !map) return;
+      carePin?.remove();
+      const pin = document.createElement('div');
+      pin.className = 'care-pin'; pin.title = name; pin.setAttribute('role','img'); pin.setAttribute('aria-label',name);
+      carePin = new window.maplibregl.Marker({element:pin}).setLngLat(ll).addTo(map);
+      flyTo({ll,zoom:15.1});
+    },
     faceNorth: () => map?.easeTo({bearing: 0, duration: reduced() ? 0 : 800}),
     setQuality: value => map?.setPixelRatio(Math.min(devicePixelRatio, value === 'low' ? 1 : value === 'medium' ? 1.25 : 1.5)),
     capture: () => new Promise((resolve, reject) => {
