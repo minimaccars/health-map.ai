@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 minimaccars
+// SPDX-License-Identifier: MIT
 // Open-Meteo values are model estimates. Keep unavailable values distinct from zero.
 export const REFRESH_MS = 10 * 60 * 1000;
 export const TIME_ZONE = 'Asia/Kolkata';

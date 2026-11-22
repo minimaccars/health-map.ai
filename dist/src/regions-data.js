@@ -1,5 +1,5 @@
+// SPDX-FileCopyrightText: 2026 minimaccars
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 minimaccars. See ../../LICENSE for scope and full terms.
 export const REGIONS = {
   kerala: {name: 'Kerala', ml: 'കേരളം', bounds: [[74.75, 8.15], [77.65, 12.85]], centre: [76.25, 10.55], zoom: 6.7},
   south: {name: 'South India', ml: 'ദക്ഷിണേന്ത്യ', bounds: [[73, 7.6], [85.1, 20.3]], centre: [78.1, 13.4], zoom: 5.3},

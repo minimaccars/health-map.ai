@@ -1,8 +1,10 @@
 License scope
 =============
 
-The MIT License below applies only to these original additions:
+The MIT License below covers the original Health Map.ai files listed here.
+Each file carries an SPDX-License-Identifier: MIT notice.
 
+- dist/src/directory.js
 - dist/src/weather-data.js
 - dist/src/weather.js
 - dist/src/weather.css
@@ -16,6 +18,11 @@ The MIT License below applies only to these original additions:
 - dist/src/healthcare-data.js
 - dist/src/healthcare.js
 - dist/src/healthcare.css
+- package-data.py
+- pipeline/build_wards.py
+- pipeline/fetch_pois.py
+- validate.py
+- validate-runtime.mjs
 
 It does not license or relicense the original jasimcm/kozhikode-3d code,
 modifications to that code, bundled dependencies, geographic datasets,

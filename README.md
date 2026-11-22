@@ -4,7 +4,7 @@
 
 An adaptation of jasimcm/kozhikode-3d, preserving its original CSS, typography, 42-degree camera lens, default perspective, materials, lighting, controls and postcards. Geography is newly generated for Kollam, not relocated Kozhikode assets.
 
-**Public source and licensing:** The original weather and regional modules, their stylesheets, local server and tests are MIT-licensed; the exact file scope is in [LICENSE](LICENSE). The full application has mixed licensing: the original Kozhikode renderer has no verified code license, and some datasets have restricted or unverified terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). An upstream license or permission is still needed before the complete application can be described as fully open source.
+**Licensing.** The original healthcare, weather and regional modules, local server, and selected build and test tools use the [MIT License](LICENSE). The license lists the covered files, and each carries an SPDX notice. Reuse of the inherited Kozhikode code requires permission from its copyright holder. See [Third-party notices](THIRD_PARTY_NOTICES.md) for dependency and map data terms.
 
 ## Regional views across India
 

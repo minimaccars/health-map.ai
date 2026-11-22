@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 minimaccars
+// SPDX-License-Identifier: MIT
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

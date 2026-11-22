@@ -1,3 +1,7 @@
+/*
+ * SPDX-FileCopyrightText: 2026 minimaccars
+ * SPDX-License-Identifier: MIT
+ */
 #regionalMap { position: fixed; inset: 0; z-index: 0; background: #12373d; }
 #regionalMap[hidden], #regionLoading[hidden] { display: none; }
 body[data-region] #scene, body[data-region] #labels { visibility: hidden; }

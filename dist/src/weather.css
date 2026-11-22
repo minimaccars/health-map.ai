@@ -1,3 +1,7 @@
+/*
+ * SPDX-FileCopyrightText: 2026 minimaccars
+ * SPDX-License-Identifier: MIT
+ */
 /* Uses the original map's glass, brass, foam and typography tokens. */
 #weatherPanel { top: 76px; right: 18px; width: 334px; border-radius: 18px; overflow: hidden; background: rgba(10,27,30,.9); z-index: 6; }
 #weatherPanel [hidden] { display: none !important; }

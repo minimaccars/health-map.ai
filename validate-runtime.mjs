@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 minimaccars
+// SPDX-License-Identifier: MIT
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';

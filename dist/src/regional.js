@@ -1,5 +1,5 @@
+// SPDX-FileCopyrightText: 2026 minimaccars
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 minimaccars. See ../../LICENSE for scope and full terms.
 import {REGIONS, CITIES, overviewCamera, createRegionalStyle, districtAt, parseRegionHash, regionHash} from './regions-data.js';
 
 let libraryPromise;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 minimaccars
+// SPDX-License-Identifier: MIT
 import {buildWards} from './city.js';
 export async function initDirectory(api){
  const [wards,facilities,resorts]=await Promise.all(['ward-details','facilities','resorts'].map(n=>fetch(`data/${n}.json`).then(r=>r.json())));

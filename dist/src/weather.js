@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 minimaccars
+// SPDX-License-Identifier: MIT
 import {REFRESH_MS, TIME_ZONE, aqiCategory, weatherCondition, formatValue as fmt, locationKey, fetchConditions, number} from './weather-data.js';
 
 const time = (value, date = false) => new Intl.DateTimeFormat('en-IN', {

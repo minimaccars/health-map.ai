@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 minimaccars
 // SPDX-License-Identifier: MIT
 const endpoint = 'https://ovp.dresel.systems/api-as/interpreter';
 const radians = Math.PI / 180;

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 minimaccars
+# SPDX-License-Identifier: MIT
 """Shard large binary assets at chunk boundaries for portable static hosting."""
 from pathlib import Path
 import json,shutil,numpy as np

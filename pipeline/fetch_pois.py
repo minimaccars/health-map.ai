@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 minimaccars
+# SPDX-License-Identifier: MIT
 import requests,json
 q='[out:json][timeout:90];(nwr["tourism"](8.70,76.40,9.22,77.30);nwr["man_made"="lighthouse"](8.70,76.40,9.22,77.30););out center tags;'
 r=requests.get('https://overpass-api.de/api/interpreter',params={'data':q},timeout=110)

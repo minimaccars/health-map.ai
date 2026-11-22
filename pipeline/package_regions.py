@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 minimaccars
+# SPDX-License-Identifier: MIT
 """Package Kerala district outlines from the existing Open Data Kerala snapshot.
 
 Run from the repository root. Source metadata is retained in README/attribution;

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 minimaccars
 // SPDX-License-Identifier: MIT
 import {loadMappedCare, rankFacilities} from './healthcare-data.js';
 

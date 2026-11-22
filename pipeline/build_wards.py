@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 minimaccars
+# SPDX-License-Identifier: MIT
 import json,shapely
 from shapely.geometry import shape
 from shapely.ops import transform

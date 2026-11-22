@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 minimaccars
+# SPDX-License-Identifier: MIT
 from pathlib import Path
 import json,hashlib,numpy as np
 from PIL import Image
