@@ -6,6 +6,10 @@ An adaptation of jasimcm/kozhikode-3d, preserving its original CSS, typography, 
 
 **Licensing.** The original healthcare, weather and regional modules, local server, and selected build and test tools use the [MIT License](LICENSE). The license lists the covered files, and each carries an SPDX notice. Reuse of the inherited Kozhikode code requires permission from its copyright holder. See [Third-party notices](THIRD_PARTY_NOTICES.md) for dependency and map data terms.
 
+## Contributors and credits
+
+- [jasimcm](https://github.com/jasimcm) created [Kozhikode 3D](https://github.com/jasimcm/kozhikode-3d), the source of the original 3D renderer and map theme.
+
 ## Regional views across India
 
 Use **Explore farther** to switch from the detailed Kollam model to **Kerala, South India, North India, Western India or Eastern India**. The regional views retain the glass panels, typography, brass controls, satellite context and inclined perspective. Regional data streams on demand: EOX Sentinel-2 cloudless 2020 imagery, Mapzen/AWS terrain and OpenFreeMap/OpenMapTiles/OpenStreetMap roads, place labels and extruded buildings. No API key is required. Building coverage and heights vary; missing footprints are not generated. Satellite imagery remains historical, including the existing non-commercial imagery terms.
