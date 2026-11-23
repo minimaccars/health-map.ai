@@ -12,7 +12,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Terrain, buildGround, buildingMaterial, buildChunk, buildTrees, buildLamps, buildRoads, buildWards, wardAt } from './city.js';
 import { buildLandmarks, lampMat } from './models.js';
-import { LANDMARKS, VIEWS, TOURS } from './places.js';
+import { LANDMARKS, VIEWS } from './places.js';
 import { initPostcard } from './postcard.js';
 
 let regional = null;
@@ -141,7 +141,7 @@ function flyTo(v, dur) {
   b.h = a.h + ((((b.h - a.h) % 360) + 540) % 360 - 180);
   fly = { a, b, t: 0, dur: dur ?? clamp(1.6 + span / 3500, 1.8, 5), bump: Math.max(0, span * 0.55 - Math.max(a.d, b.d) * 0.5) };
 }
-controls.addEventListener('start', () => { fly = null; tour.auto && setAuto(false); $('#hint').classList.add('gone'); });
+controls.addEventListener('start', () => { fly = null; $('#hint').classList.add('gone'); });
 const keys = new Set();
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePanels(); return; } if (regional?.active || e.target.closest('input, textarea, select, button, a, [contenteditable], #weatherPanel')) return; keys.add(e.key.toLowerCase()); });
 addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
@@ -169,7 +169,7 @@ const pv = new THREE.Vector3(), used = [];
 function updateLabels() {
   const W = innerWidth, H = innerHeight; used.length = 0;
   for (const L of labels) {
-    let vis = L.group === 'ward' ? showWards : L.group === 'tour' ? tour.id === L.tour : showLabels;
+    let vis = L.group === 'ward' ? showWards : showLabels;
     if (vis) {
       const d = camera.position.distanceTo(pv.set(L.x, L.y, L.z));
       vis = d < L.maxD && d > (L.minD || 0);
@@ -271,7 +271,7 @@ async function load() {
   setTimeout(() => $('#hint').classList.add('gone'), 9000);
   window.__k = { scene, camera, renderer, flyTo, setTime, env, T, controls };
   regional = initRegional({getTime: () => env.time, setTime, buildingCount: fmtIN(man.buildings),
-    onActivate: () => { endTour(); closePanels(); keys.clear(); fly = null; timeTween = null; controls.enabled = false; renderer.setAnimationLoop(null); directory?.close(); },
+    onActivate: () => { closePanels(); keys.clear(); fly = null; timeTween = null; controls.enabled = false; renderer.setAnimationLoop(null); directory?.close(); },
     onDeactivate: () => { controls.enabled = true; keys.clear(); clock.getDelta(); setupChips(); updateHud(readCam()); renderer.setAnimationLoop(frame); writeHash(); }
   });
   regional.setLabels(showLabels); regional.setBoundaries(showWards); regional.setLanguage(useMl);
@@ -330,50 +330,10 @@ function setupLabels() {
     const [x, z] = T.ll(...p.ll);
     addLabel({ n: p.n, ml: p.ml, x, z, cls: p.water ? 'water' : 'lm', dot: !p.water, maxD: p.water ? 160000 : p.chip ? 160000 : 9000, minD: p.water ? 2500 : 0, lift: p.water ? 5 : 45, onClick: p.water ? null : () => flyTo({ ll: p.ll, ...p.v }) });
   }
-  for (const [id, tr] of Object.entries(TOURS)) tr.stops.forEach((s, i) => {
-    const [x, z] = T.ll(...s.ll); s.x = x; s.z = z;
-    addLabel({ n: `${i + 1} · ${s.n}`, x, z, cls: 'tourlb ' + id, group: 'tour', tour: id, dot: true, maxD: 40000, lift: 70, onClick: () => goStop(i) });
-  });
-  labels.sort((a, b) => (a.group === 'tour' ? -1 : 0) - (b.group === 'tour' ? -1 : 0));
   for (const l of localities) addLabel({ n: l.n, ml: l.ml, x: l.x, z: -l.y, cls: 'loc', maxD: l.t === 'locality' ? 9000 : 5500, lift: 25 });
   for (const w of wards) if (T.inCore(w.c[0], -w.c[1])) addLabel({ n: w.name, x: w.c[0], z: -w.c[1], cls: 'ward', group: 'ward', maxD: 160000, lift: 30 });
   relabel();
 }
-
-// ------------------------------------------------------------------ tours
-const tour = { id: null, i: 0, auto: false, timer: 0 };
-const beacon = new THREE.Group();
-{
-  const m = new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide });
-  beacon.add(new THREE.Mesh(new THREE.CylinderGeometry(2.5, 5, 320, 16, 1, true).translate(0, 160, 0), m));
-  const ring = new THREE.Mesh(new THREE.RingGeometry(26, 32, 48).rotateX(-Math.PI / 2), m.clone()); ring.material.opacity = 0.7; ring.name = 'ring'; ring.position.y = 6; beacon.add(ring);
-  beacon.visible = false; scene.add(beacon);
-}
-let routeLine = null;
-function startTour(id) {
-  regional?.close();
-  closePanels(); tour.id = id; const tr = TOURS[id];
-  document.body.dataset.tour = id; $('#tour').classList.add('open');
-  $('#tourKind').textContent = tr.title;
-  if (routeLine) { scene.remove(routeLine); routeLine.geometry.dispose(); }
-  const pts = []; for (const s of tr.stops) pts.push(new THREE.Vector3(s.x, Math.max(T.heightAt(s.x, s.z), 0) + 40, s.z));
-  routeLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.2).getPoints(240)),
-    new THREE.LineDashedMaterial({ color: id === 'food' ? 0xff8a5c : 0xffc35c, dashSize: 60, gapSize: 40, transparent: true, opacity: 0.9, depthTest: false, fog: false }));
-  routeLine.computeLineDistances(); routeLine.renderOrder = 6; scene.add(routeLine);
-  $('#dots').innerHTML = tr.stops.map((_, i) => `<b data-i="${i}"></b>`).join('');
-  goStop(0);
-}
-function goStop(i) {
-  const tr = TOURS[tour.id]; if (!tr) return; tour.i = (i + tr.stops.length) % tr.stops.length; const s = tr.stops[tour.i];
-  $('#tourStep').textContent = `Stop ${tour.i + 1} of ${tr.stops.length}`;
-  $('#tourName').textContent = s.n; $('#tourNo').textContent = String(tour.i + 1).padStart(2, '0'); $('#tourSub').textContent = s.dish ? (s.dish === s.cat ? s.dish : `${s.cat} · ${s.dish}`) : s.ml || ''; $('#tourSub').className = s.dish ? 'dish' : 'ml';
-  $('#tourText').textContent = s.text;
-  document.querySelectorAll('#dots b').forEach((b, k) => b.classList.toggle('on', k === tour.i));
-  beacon.position.set(s.x, Math.max(T.heightAt(s.x, s.z), 0), s.z); beacon.visible = true;
-  flyTo({ ll: s.ll, ...s.v }); if (s.time) tweenTime(s.time, 3); tour.timer = 0;
-}
-function setAuto(on) { tour.auto = on; tour.timer = 0; $('#tourAuto').classList.toggle('on', on); $('#tourAuto').textContent = on ? 'Pause' : 'Autoplay'; }
-function endTour() { tour.id = null; setAuto(false); delete document.body.dataset.tour; $('#tour').classList.remove('open'); beacon.visible = false; if (routeLine) { scene.remove(routeLine); routeLine.geometry.dispose(); routeLine.material.dispose(); routeLine = null; } }
 
 // ------------------------------------------------------------------ UI
 function closePanels() { $('#about').classList.remove('open'); $('#postcard').classList.remove('open'); }
@@ -404,11 +364,6 @@ function setupUI() {
   $('#bAbout').onclick = () => { const o = !$('#about').classList.contains('open'); closePanels(); $('#about').classList.toggle('open', o); };
   document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = closePanels));
   $('#compass').onclick = () => { if (regional?.active) { regional.faceNorth(); return; } const c = readCam(); flyTo({ x: c.x, z: c.z, d: c.d, h: 0, t: c.t }, 1.2); };
-  $('#bTour').onclick = () => (tour.id === 'sights' ? endTour() : startTour('sights'));
-  $('#bFood').onclick = () => (tour.id === 'food' ? endTour() : startTour('food'));
-  $('#tourPrev').onclick = () => goStop(tour.i - 1); $('#tourNext').onclick = () => goStop(tour.i + 1);
-  $('#tourAuto').onclick = () => setAuto(!tour.auto); $('#tourEnd').onclick = endTour;
-  $('#dots').onclick = (e) => e.target.dataset.i && goStop(+e.target.dataset.i);
   const s = man.heightSrc, tot = s.mapped + s.est;
   $('#aCount').textContent = fmtIN(man.buildings); $('#aTrees').textContent = fmtIN(man.trees); $('#aWards').textContent = wards.length;
   $('#aMapped').textContent = (100 * s.mapped / tot).toFixed(1) + '%'; $('#aEst').textContent = (100 * s.est / tot).toFixed(1) + '%';
@@ -456,7 +411,6 @@ function frame() {
     controls.update();
     const g = Math.max(T.heightAt(camera.position.x, camera.position.z), 0) + 25; if (camera.position.y < g) camera.position.y = g;
   }
-  if (tour.auto && !fly) { tour.timer += dt; if (tour.timer > (tour.id === 'food' ? 6 : 9)) goStop(tour.i + 1); }
   const c = readCam();
   if ((c.d > 20000) !== overviewMode) { overviewMode = c.d > 20000; resize(); }
   renderer.shadowMap.enabled = Qs.sh > 0 && !overviewMode;
@@ -473,7 +427,6 @@ function frame() {
   }
   if (fc % 6 === 0) {
     streamTick(c);
-    const ring = beacon.getObjectByName('ring'); if (beacon.visible) { const s = 1 + 0.25 * Math.sin(U.uTime.value * 2.4) + c.d / 2500; ring.scale.set(s, 1, s); beacon.children[0].scale.set(1 + c.d / 1500, 1, 1 + c.d / 1500); }
     $('#needle').style.transform = `rotate(${-c.h}deg)`;
   }
   if (fc % 15 === 0) updateHud(c);

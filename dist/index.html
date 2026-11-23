@@ -44,8 +44,6 @@
   <h1>Kollam</h1>
   <p class="sub"><b id="count">–</b> buildings, placed from the map</p>
   <nav id="actions">
-    <button id="bTour"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>District tour</b><i>9 stops, coast to hills</i></span></button>
-    <button id="bFood"><svg viewBox="0 0 24 24"><path d="M6 3v8a2 2 0 0 0 4 0V3M8 3v18M17 3c-2 1-3 3.5-3 6s1 3 3 3v9"/></svg><span><b>Backwater trail</b><i>5 views along the water</i></span></button>
     <button id="bCard"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 9v6M15 9h3v3h-3zM6 10h3M6 13h3"/></svg><span><b>Postcard</b><i>Take a view home</i></span></button>
   </nav>
 </header>
@@ -63,16 +61,6 @@
 
 <div id="hud"><i id="streamNote">Loading nearby buildings…</i><b id="hudName">Kollam</b><span id="hudPos"></span></div>
 
-<section class="panel" id="tour">
-  <div class="th"><span id="tourKind"></span><span id="tourStep"></span><button id="tourEnd" title="End tour">✕</button></div>
-  <div class="tn"><em id="tourNo">01</em><h2 id="tourName"></h2></div>
-  <p id="tourSub"></p>
-  <p id="tourText"></p>
-  <div id="dots"></div>
-  <div class="tb"><button id="tourPrev">← Back</button><button id="tourAuto">Autoplay</button><button id="tourNext" class="pri">Next stop →</button></div>
-  <p class="fine">Viewpoint trail · not a road-navigation route.</p>
-</section>
-
 <div class="panel" id="dock">
   <div id="chips"></div>
   <div id="timeRow">
@@ -89,7 +77,7 @@
   <p>Kollam district, from its Arabian Sea coast and Ashtamudi backwaters to the Western Ghats. The renderer, typography, glass panels, camera perspective and lighting follow the original Kozhikode 3D project.</p>
   <p>Building footprints cover the mapped district boundary. Terrain, imagery, roads and water extend across the surrounding landscape. Zoom in for buildings and trees; use Whole district for the wider view.</p>
   <h3>Explore across India</h3>
-  <p>The map opens in Kerala. Use Explore farther to switch to South India, North India, Western India or Eastern India. These regional views stream satellite imagery, terrain, roads, place names and mapped 3D buildings as you move. Jump to all 14 Kerala districts or major cities from Srinagar and New Delhi to Mumbai, Kolkata and the Northeast. Region buttons are geographic view presets, not official administrative divisions. Building coverage and height accuracy vary. Open the detailed Kollam model from Kerala’s destination menu for district tours and the wards and healthcare directory.</p>
+  <p>The map opens in Kerala. Use Explore farther to switch to South India, North India, Western India or Eastern India. These regional views stream satellite imagery, terrain, roads, place names and mapped 3D buildings as you move. Jump to all 14 Kerala districts or major cities from Srinagar and New Delhi to Mumbai, Kolkata and the Northeast. Region buttons are geographic view presets, not official administrative divisions. Building coverage and height accuracy vary. Open the detailed Kollam model from Kerala’s destination menu.</p>
   <p>Regional Kerala district outlines are the same 2021 Open Data Kerala / OpenStreetMap snapshot, simplified for display. Regional map data comes from OpenFreeMap / OpenMapTiles / OpenStreetMap, rendered with MapLibre GL JS. Satellite imagery remains Sentinel-2 cloudless 2020, EOX. Terrain is Mapzen / AWS. Regional map sources require an internet connection.</p>
   <p>New northern, western and eastern city viewpoints use <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> location data, checked through <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo geocoding</a>. Viewpoints locate city areas rather than entrances.</p>
   <h3>Where building heights come from</h3>
@@ -101,7 +89,7 @@
   <h3>Generated details</h3>
   <ul><li>Unmapped building heights, roofs, facade colors and night windows</li><li><span id="aTrees"></span> trees and palms scattered using satellite greenery</li><li>Animated water shading and decorative street-light glow</li><li>Stylised Thangassery Lighthouse and Punalur bridge, with approximate dimensions and placement</li><li>Sun position for Kollam on an illustrative 15 January</li></ul>
   <h3>Limits</h3>
-  <p>This is a visual model, not traffic or flood prediction. Viewpoint pins locate areas, not entrances. The Jatayu sculpture and Palaruvi waterfall are not modelled. Imagery is historical and becomes soft at street level. The tour lines connect viewpoints and are not navigable road routes.</p>
+  <p>This is a visual model, not traffic or flood prediction. Viewpoint pins locate areas, not entrances. The Jatayu sculpture and Palaruvi waterfall are not modelled. Imagery is historical and becomes soft at street level.</p>
   <h3 id="mapCredits" tabindex="-1">Map sources &amp; credits</h3>
   <ul class="src"><li><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></li><li><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen / AWS Terrain Tiles</a> · SRTM / USGS and <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">underlying terrain providers</a></li><li><a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a>, BSD 3-Clause and bundled component licenses</li></ul>
   <h3>Original project &amp; other sources</h3>

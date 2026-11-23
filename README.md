@@ -22,7 +22,7 @@ Overview framing uses a responsive Mercator fit around each preset's explicit ce
 
 Map source credits are available through the small **Map credits** information button, which opens the About panel directly at the credits section. The persistent attribution text strip has been removed from the map viewport.
 
-Regional views use a locally bundled MapLibre GL JS 5.24.1 renderer, loaded only when requested. The Kollam renderer pauses while a regional view is active. Weather follows the active map centre; shared links preserve the regional camera and illustrative lighting time. Postcards capture the active view and region name. Tours are available in the detailed Kollam model, which also hosts the wards and healthcare directory.
+Regional views use a locally bundled MapLibre GL JS 5.24.1 renderer, loaded only when requested. The Kollam renderer pauses while a regional view is active. Weather follows the active map centre; shared links preserve the regional camera and illustrative lighting time. Postcards capture the active view and region name. Wards & healthcare shows nearby mapped facilities and links to the Kollam wards and stays directory.
 
 To rebuild the district overlay from `data/raw/districts.geojson`, run `python pipeline/package_regions.py`. New regional modules are included in the scoped MIT license. Run `npm test` for the weather, regional links and geographic validation checks.
 

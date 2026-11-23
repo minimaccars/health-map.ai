@@ -3,7 +3,6 @@
   --brass: #e9b872; --coral: #ff7d61; --foam: #9fdccf; --acc: var(--brass);
   --serif: "Fraunces", Georgia, serif; --sans: "DM Sans", system-ui, sans-serif; --ml: "Anek Malayalam", "Noto Sans Malayalam", sans-serif; --mono: "IBM Plex Mono", monospace;
 }
-body[data-tour=food] { --acc: var(--coral); }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: #081417; color: var(--tx); font: 13px/1.45 var(--sans); -webkit-font-smoothing: antialiased; }
 button, select, input { font: inherit; color: inherit; }
@@ -40,13 +39,10 @@ body:not(.ready) .panel, body:not(.ready) #title, body:not(.ready) #hud, body:no
 #actions button { display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 14px; text-align: left; background: var(--ink); border: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: transform .2s, border-color .2s, background .2s; }
 #actions button:hover { transform: translateX(3px); border-color: rgba(233, 184, 114, .5); }
 #actions svg { width: 30px; height: 30px; padding: 6px; border-radius: 10px; background: rgba(233, 184, 114, .14); fill: none; stroke: var(--brass); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-#bFood svg { background: rgba(255, 125, 97, .15); stroke: var(--coral); }
 #bCard svg { background: rgba(159, 220, 207, .13); stroke: var(--foam); }
 #actions span { display: flex; flex-direction: column; line-height: 1.25; }
 #actions b { font: 500 15px var(--serif); }
 #actions i { font-style: normal; font-size: 11px; color: var(--mut); }
-body[data-tour=sights] #bTour { border-color: var(--brass); background: rgba(233, 184, 114, .16); }
-body[data-tour=food] #bFood { border-color: var(--coral); background: rgba(255, 125, 97, .16); }
 
 /* tools */
 #tools { top: 18px; right: 18px; display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 99px; }
@@ -75,7 +71,6 @@ body.streaming #streamNote { display: block; animation: pulse 1.2s infinite alte
 
 /* dock */
 #dock { left: 50%; bottom: 18px; transform: translateX(-50%); padding: 10px 12px 11px; width: min(700px, calc(100vw - 36px)); border-radius: 22px; }
-body[data-tour] #dock { left: auto; right: 18px; transform: none; width: min(700px, calc(100vw - 410px)); bottom: 70px; }
 #chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; mask-image: linear-gradient(90deg, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); }
 #chips::-webkit-scrollbar { display: none; }
 #chips button { padding: 5px 12px; border-radius: 99px; background: rgba(255, 255, 255, .07); white-space: nowrap; font-size: 12.5px; transition: background .2s, color .2s; }
@@ -103,37 +98,12 @@ body[data-tour] #dock { left: auto; right: 18px; transform: none; width: min(700
 .lb.loc { font-size: 11px; color: rgba(255, 255, 255, .85); letter-spacing: .02em; }
 .lb.water { font: italic 400 13px var(--serif); letter-spacing: .14em; color: var(--foam); }
 .lb.ward { font: 500 10px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #ffd9a0; }
-.lb.tourlb { font-weight: 600; font-size: 11.5px; color: #1b1a14; text-shadow: none; }
-.lb.tourlb span { background: var(--brass); padding: 2px 9px; border-radius: 99px; box-shadow: 0 3px 10px rgba(0, 0, 0, .4); }
-.lb.tourlb i { box-shadow: 0 0 0 3px rgba(0, 0, 0, .3); background: var(--brass); }
-.lb.tourlb.food span, .lb.tourlb.food i { background: var(--coral); }
 
-/* tour card */
-#tour { left: 18px; bottom: 18px; width: 372px; padding: 16px 18px 14px; transform: translateY(14px); opacity: 0 !important; pointer-events: none; transition: opacity .35s, transform .35s; }
-#tour.open { opacity: 1 !important; transform: none; pointer-events: auto; }
-body[data-tour] #actions { display: none; }
-.th { display: flex; align-items: center; gap: 8px; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); font-weight: 600; }
-.th #tourStep { color: var(--mut); margin-left: auto; letter-spacing: .04em; text-transform: none; font-weight: 400; }
-.th button { color: var(--mut); width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, .07); font-size: 11px; }
-.tn { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
-.tn em { font: italic 400 38px/1 var(--serif); color: var(--acc); opacity: .9; }
-#tour h2 { font: 500 23px/1.12 var(--serif); letter-spacing: -.01em; }
-#tourSub { margin-top: 6px; min-height: 1.3em; }
-#tourSub.ml { font-family: var(--ml); color: var(--brass); font-size: 14px; }
-#tourSub.dish { display: inline-block; color: #1b1a14; background: var(--coral); font-weight: 600; font-size: 11.5px; padding: 2px 10px; border-radius: 99px; }
-#tourText { margin-top: 10px; color: #dde4e0; line-height: 1.6; font-size: 13.5px; }
-#dots { display: flex; gap: 4px; margin: 14px 0 12px; }
-#dots b { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .16); cursor: pointer; transition: background .2s; }
-#dots b:hover { background: rgba(255, 255, 255, .4); }
-#dots b.on { background: var(--acc); }
-.tb, .pcb { display: flex; gap: 6px; }
-.tb button, .pcb button, .ah button, #pcStyles button { padding: 7px 14px; border-radius: 99px; background: rgba(255, 255, 255, .08); font-size: 12.5px; }
-.tb button:hover, .pcb button:hover, .ah button:hover { background: rgba(255, 255, 255, .16); }
-.tb .pri, .pcb .pri { margin-left: auto; background: var(--acc); color: #1b1a14; font-weight: 600; }
-.tb .pri:hover, .pcb .pri:hover { filter: brightness(1.08); background: var(--acc); }
-#tourAuto.on { background: var(--tx); color: #10262a; }
-.fine { font-size: 11px; color: var(--mut); margin-top: 9px; }
-body:not([data-tour=food]) #tour .fine { display: none; }
+.pcb { display: flex; gap: 6px; }
+.pcb button, .ah button, #pcStyles button { padding: 7px 14px; border-radius: 99px; background: rgba(255, 255, 255, .08); font-size: 12.5px; }
+.pcb button:hover, .ah button:hover { background: rgba(255, 255, 255, .16); }
+.pcb .pri { margin-left: auto; background: var(--acc); color: #1b1a14; font-weight: 600; }
+.pcb .pri:hover { filter: brightness(1.08); background: var(--acc); }
 
 /* about */
 #about { top: 0; right: 0; bottom: 0; width: min(420px, 100vw); border-radius: 0; border-width: 0 0 0 1px; background: var(--ink2); padding: 20px 22px 34px; overflow-y: auto; transform: translateX(102%); transition: transform .4s cubic-bezier(.2, .8, .2, 1); z-index: 9; }
@@ -169,20 +139,16 @@ body:not([data-tour=food]) #tour .fine { display: none; }
   #title h1 { font-size: 32px; }
   #title .sub { display: none; }
   #actions { position: fixed; left: 10px; right: 10px; top: 76px; width: auto; flex-direction: row; margin: 0; }
-  #actions button { flex: 1; padding: 7px 8px; gap: 7px; }
+  #actions button { flex: 0 0 calc((100% - 16px) / 3); margin-inline-start: auto; padding: 7px 8px; gap: 7px; }
   #actions svg { width: 24px; height: 24px; padding: 4px; }
   #actions i { display: none; }
   #actions b { font-size: 13px; }
   #tools { top: 12px; right: 10px; max-width: calc(100vw - 190px); overflow-x: auto; scrollbar-width: none; }
   #tools #bAbout, #tools #quality { display: none; }
   #hud { display: none; }
-  #dock, body[data-tour] #dock { left: 10px; right: 10px; bottom: 10px; width: auto; transform: none; }
+  #dock { left: 10px; right: 10px; bottom: 10px; width: auto; transform: none; }
   #clock { font-size: 15px; min-width: 76px; }
   #presets button { padding: 4px 7px; font-size: 11px; }
   .ic { display: none; }
   #hint { white-space: normal; text-align: center; width: 80vw; border-radius: 16px; }
-  #tour { left: 10px; right: 10px; width: auto; bottom: 112px; padding: 13px 14px 12px; }
-  #tourText { max-height: 5em; overflow-y: auto; }
-  .tn em { font-size: 28px; }
-  #tour h2 { font-size: 19px; }
 }
