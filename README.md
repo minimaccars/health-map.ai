@@ -14,6 +14,7 @@ An adaptation of jasimcm/kozhikode-3d, preserving its original CSS, typography, 
 
 ## Contributors
 
+- [@minimaccars](https://github.com/minimaccars) is the main contributor and maintainer of Health Map.ai.
 - [Jasim C M (@jasimcm)](https://github.com/jasimcm) created the original 3D renderer and map theme for [Kozhikode 3D](https://github.com/jasimcm/kozhikode-3d), which Health Map.ai adapts.
 
 ## Regional views across India
