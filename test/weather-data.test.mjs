@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {aqiCategory, weatherCondition, normaliseData, fetchConditions, dataUrls, formatValue} from '../dist/src/weather-data.js';
+import {aqiCategory, weatherCondition, normaliseData, fetchConditions, dataUrls, formatValue, locationKey} from '../dist/src/weather-data.js';
 
 const now = Date.UTC(2026, 10, 20, 6);
 const fixture = {current: {time: now / 1000, interval: 900, temperature_2m: 28, relative_humidity_2m: 0, weather_code: 0},
@@ -48,4 +48,15 @@ test('API URLs specify local timezone, explicit units and global AQI', () => {
   assert.equal(new URL(urls.weather).searchParams.get('wind_speed_unit'), 'kmh');
   assert.equal(new URL(urls.air).searchParams.get('domains'), 'cams_global');
   assert.equal(new URL(urls.air).searchParams.get('current'), 'us_aqi,pm2_5,pm10');
+});
+test('WMO weather codes map to readable conditions and day night skies', () => {
+  for (const [code, label] of [[1,'Mainly clear'],[2,'Partly cloudy'],[3,'Overcast'],[45,'Fog'],[48,'Fog'],
+    [51,'Drizzle'],[57,'Drizzle'],[61,'Rain'],[67,'Rain'],[71,'Snow'],[77,'Snow'],[80,'Rain showers'],
+    [82,'Rain showers'],[85,'Snow'],[95,'Thunderstorm'],[99,'Thunderstorm'],[100,'Unknown conditions']])
+    assert.equal(weatherCondition(code).label, label);
+  assert.equal(weatherCondition(0).label, 'Clear sky'); assert.equal(weatherCondition(0).icon, 'sun');
+  assert.equal(weatherCondition(0, 0).label, 'Clear night'); assert.equal(weatherCondition(0, 0).icon, 'moon');
+});
+test('location keys round to two decimals for stable caching', () => {
+  assert.equal(locationKey({lat: 8.887, lon: 76.5868}), '8.89,76.59');
 });
