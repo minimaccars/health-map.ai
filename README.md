@@ -16,6 +16,7 @@ An adaptation of jasimcm/kozhikode-3d, preserving its original CSS, typography, 
 
 - [@minimaccars](https://github.com/minimaccars) is the main contributor and maintainer of Health Map.ai.
 - [Jasim C M (@jasimcm)](https://github.com/jasimcm) created the original 3D renderer and map theme for [Kozhikode 3D](https://github.com/jasimcm/kozhikode-3d), which Health Map.ai adapts.
+- [Jahan (@jahanaj098)](https://github.com/jahanaj098) created [Malappuram 3D](https://github.com/jahanaj098/malappuram-3d), an original interactive 3D map of Malappuram, Kerala.
 
 ## Regional views across India
 
