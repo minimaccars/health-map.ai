@@ -94,8 +94,6 @@ These are model estimates, not local sensors. Air quality uses the CAMS global m
 Sources: https://open-meteo.com/en/docs and https://open-meteo.com/en/docs/air-quality-api . Weather © Open-Meteo; air composition © Copernicus Atmosphere Monitoring Service, via Open-Meteo; data CC BY 4.0. GSAP license: https://gsap.com/standard-license/ .
 
 ## Attribution
-
-- Original renderer, UI and theme: https://github.com/jasimcm/kozhikode-3d . No top-level code license was present in the supplied archive; preserve attribution and obtain the author's permission for redistribution where needed.
 - Buildings/transport/water/localities: Overture Maps Foundation 2026-10-21.0, including OpenStreetMap contributors (ODbL), Google Open Buildings and Microsoft building contributions.
 - Boundary: https://github.com/opendatakerala/kl_district ; OpenStreetMap contributors, ODbL.
 - Terrain: Mapzen / AWS Terrain Tiles and their underlying elevation sources.
