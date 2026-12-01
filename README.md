@@ -96,7 +96,6 @@ Sources: https://open-meteo.com/en/docs and https://open-meteo.com/en/docs/air-q
 
 ## Attribution
 
-- Original renderer, UI and theme: https://github.com/jasimcm/kozhikode-3d . No top-level code license was present in the supplied archive; preserve attribution and obtain the author's permission for redistribution where needed.
 - Buildings/transport/water/localities: Overture Maps Foundation 2026-10-21.0, including OpenStreetMap contributors (ODbL), Google Open Buildings and Microsoft building contributions.
 - Boundary: https://github.com/opendatakerala/kl_district ; OpenStreetMap contributors, ODbL.
 - Terrain: Mapzen / AWS Terrain Tiles and their underlying elevation sources.
