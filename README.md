@@ -27,13 +27,15 @@ Additional jump points include New Delhi, Chandigarh, Amritsar, Shimla, Dehradun
 
 Overview framing uses a responsive Mercator fit around each preset's explicit centre, with camera padding reset between destinations. This avoids carrying offsets from one region or city into another. Share links cover India, including northern and northeastern coordinates.
 
-Map source credits are available through the small **Map credits** information button, which opens the About panel directly at the credits section. The persistent attribution text strip has been removed from the map viewport.
+Map source credits are available in the **About** panel. The persistent attribution text strip has been removed from the map viewport.
 
 Regional views use a locally bundled MapLibre GL JS 5.24.1 renderer, loaded only when requested. The Kollam renderer pauses while a regional view is active. Weather follows the active map centre; shared links preserve the regional camera and illustrative lighting time. Postcards capture the active view and region name. Wards & healthcare shows nearby mapped facilities and links to the Kollam wards and stays directory.
 
 To rebuild the district overlay from `data/raw/districts.geojson`, run `python pipeline/package_regions.py`. New regional modules are included in the scoped MIT license. Run `npm test` for the weather, regional links and geographic validation checks.
 
 ## Run the supplied build
+
+After changing the Firebase Analytics source in `src/firebase-analytics.js`, run `npm ci` and `npm run build:analytics` to regenerate the browser bundle in `dist/src/`.
 
 Install Node.js, then run `node server.mjs` from this folder. Open http://127.0.0.1:5184. The supplied build needs no API key. Google Fonts requires network access. Do not open index.html directly from a file URL: module and asset requests need HTTP.
 

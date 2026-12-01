@@ -144,7 +144,7 @@ body.streaming #streamNote { display: block; animation: pulse 1.2s infinite alte
   #actions i { display: none; }
   #actions b { font-size: 13px; }
   #tools { top: 12px; right: 10px; max-width: calc(100vw - 190px); overflow-x: auto; scrollbar-width: none; }
-  #tools #bAbout, #tools #quality { display: none; }
+  #tools #quality { display: none; }
   #hud { display: none; }
   #dock { left: 10px; right: 10px; bottom: 10px; width: auto; transform: none; }
   #clock { font-size: 15px; min-width: 76px; }

@@ -2,5 +2,15 @@
   "name": "kollam-district-3d",
   "private": true,
   "type": "module",
-  "scripts": {"dev": "node server.mjs", "test": "node --test test/*.test.mjs"}
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build:analytics": "esbuild src/firebase-analytics.js --bundle --minify --format=esm --legal-comments=eof --outfile=dist/src/firebase-analytics.bundle.js"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
 }

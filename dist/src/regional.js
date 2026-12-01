@@ -30,10 +30,6 @@ export function initRegional(api) {
   const loading = document.createElement('div'); loading.id = 'regionLoading'; loading.hidden = true; loading.setAttribute('role', 'status');
   loading.innerHTML = '<p>Opening the wider map</p><small>Loading terrain, imagery and place names…</small><button id="regionRetry" hidden>Retry regional map</button>';
   document.body.append(loading);
-  const credits = document.createElement('button'); credits.id = 'regionCreditsButton'; credits.hidden = true;
-  credits.textContent = 'i'; credits.setAttribute('aria-label','Map credits'); credits.title = 'Map credits';
-  credits.onclick = () => { $('#postcard').classList.remove('open'); $('#about').classList.add('open'); $('#mapCredits').scrollIntoView({block:'start'}); $('#mapCredits').focus({preventScroll:true}); };
-  document.body.append(credits);
   let map = null, mapPromise = null, districts = null, active = false, region = 'kerala', version = 0;
   let cameraIntent = null;
   let carePin = null;
@@ -172,7 +168,6 @@ export function initRegional(api) {
     const request = ++version; region = choice;
     if (!active) { active = true; api.onActivate(); }
     document.body.dataset.region = choice; container.hidden = false; loading.hidden = false; $('#regionRetry').hidden = true;
-    credits.hidden = false;
     loading.querySelector('p').textContent = 'Opening the wider map'; loading.querySelector('small').textContent = 'Loading terrain, imagery and place names…';
     for (const button of panel.querySelectorAll('[data-region-choice]')) button.setAttribute('aria-pressed', String(button.dataset.regionChoice === choice));
     $('#regionDestination').hidden = false;
@@ -197,7 +192,7 @@ export function initRegional(api) {
   function close() {
     version++; if (!active) return;
     active = false; map?.stop(); carePin?.remove(); carePin = null;
-    container.hidden = true; loading.hidden = true; credits.hidden = true; delete document.body.dataset.region;
+    container.hidden = true; loading.hidden = true; delete document.body.dataset.region;
     for (const button of panel.querySelectorAll('[data-region-choice]')) button.setAttribute('aria-pressed', 'false');
     $('#regionDestination').hidden = true;
     $('#title h1').textContent = 'Kollam'; $('#title .ml').textContent = 'കൊല്ലം';
